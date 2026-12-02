@@ -1,35 +1,51 @@
-# Static Pages
-## Misago Plugin
-A simple plugin for the forum software [Misago](https://github.com/rafalp/Misago), that allows to add "static" pages via the admin control panel. Those can be used for purely informational pages that don't make sense to create a forum thread for.
+# Misago Static Pages Plugin
+## V1.0.0
+A simple plugin for the forum software [Misago](https://github.com/rafalp/Misago) that allows administrators to create and manage static pages through the Admin Control Panel (ACP).\\
 
-### Version
-This plugin was develloped for Misago V 0.39.6
+Static pages are intended for informational content that does not deed to be published as a forum thread.
+
+### Compatibility
+Developed and tested wth Misago 0.39.6.
 
 ## Features
-In the admin control panel the plugin adds a new side menu entry "Static Pages". Here you can add, edit and delete your pages.\
-The page editor is [Quill](https://quilljs.com/) and thus allows direct formatting. Currently, adding images is not supported.\
-In the acp the link to the page is shown and can be copied, for example to add a custom menu entry on your misago forum.\
-Pages are always registered under …/pages/slug.\
-The static pages blend in seemlessly into your misago forum and can be used for additional information, e.g. the "Impressum" page, that is mandatory for German websites.
+- Adds a **Static Pages** entry to the ACP sidebar.
+- Create, edit and delete static pages.
+- Uses the [Quill](https://quilljs.com/) rich text editor for formatting page content.
+- Displays each page's URL in the ACP, allowing it to be copied and used in custom forum menu entries.
+- Pages are accessible under /pages/<slug>/.
+- Static pages integrate with the existing Misago forum layout and theme.
 
-### Localisation
+Note: Uploading or inserting images into page content is currently not supported.
+
+Static pages can be used for additional information such as an Impressum or other informational content.
+
+### Localization
 - English (default)
 - German (fully translated)
 
 ## Installation
-For Misago Docker:
-- Clone this repository into the plugins directory of your Misago installation.
-- Then run \
+The following instructions apply to installations based on [Misago Docker](https://github.com/rafalp/misago_docker). \
+Run the commands from the root directory of your Misago Docker installation.
+- Clone this repository into the misago/plugins/ directory:\
+`git clone https://github.com/rolfmeles/misago-static-pages-plugin.git --depth=1`
+- Rebuild the forum so Misago can load the plugin:\
+`./appctl rebuild`
+- Apply the database migrations:\
+`./appctl manage.py migrate`\
+- Collect the plugin's static files: \
 `./appctl manage.py collectstatic`\
-and \
-`./appclt rebuild`
-- Done.
+- Rebuild the forum once more:\
+`./appctl rebuild`
+
+The plugin should now be available in the ACP under **Static Pages**.
 
 ## Bugs
-If you encounter any bugs, you can open an issue here on GitHub or post it into the corresponding thread in the official Misago forum.
+If you encounter any bugs, please open an issue in this GitHub repository or report it into the corresponding thread on the official Misago forum.
 
 ## Copyright and license
-Misago Static Pages Plugin - Copyright © 2026 Rolf T. Meles
+Misago Static Pages Plugin\
+Copyright © 2026 Rolf T. Meles
+
 This program comes with ABSOLUTELY NO WARRANTY.
 
-This is free software and you are welcome to modify and redistribute it under the conditions described in the license. For the complete license, refer to LICENSE.rst
+This is free software, distributed under the terms of the **GNU General Public License, version 2.0 (GPL-2.0)**. See the LICENSE file for the full license text.

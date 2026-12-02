@@ -40,7 +40,7 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "ordering": ("title"),
+                "ordering": ["title"],
             },
         ),
     ]

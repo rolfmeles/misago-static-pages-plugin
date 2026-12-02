@@ -1,6 +1,6 @@
 # Misago Static Pages Plugin
 ## V1.0.0
-A simple plugin for the forum software [Misago](https://github.com/rafalp/Misago) that allows administrators to create and manage static pages through the Admin Control Panel (ACP).\\
+A simple plugin for the forum software [Misago](https://github.com/rafalp/Misago) that allows administrators to create and manage static pages through the Admin Control Panel (ACP).
 
 Static pages are intended for informational content that does not deed to be published as a forum thread.
 
@@ -31,9 +31,9 @@ Run the commands from the root directory of your Misago Docker installation.
 - Rebuild the forum so Misago can load the plugin:\
 `./appctl rebuild`
 - Apply the database migrations:\
-`./appctl manage.py migrate`\
+`./appctl manage.py migrate`
 - Collect the plugin's static files: \
-`./appctl manage.py collectstatic`\
+`./appctl manage.py collectstatic`
 - Rebuild the forum once more:\
 `./appctl rebuild`
 
